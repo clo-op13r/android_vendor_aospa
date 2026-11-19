@@ -252,7 +252,7 @@ if [ -d "$DIR_ROOT/kernel_platform/" ] && (
         EXTRA_KERNEL_FLAGS+=' RECOMPILE_TECHPACK_DTBO=0'
         EXTRA_KERNEL_FLAGS+=' RECOMPILE_MERGE_DTBS=0'
     fi
-    eval "${EXTRA_KERNEL_FLAGS}" ANDROID_KERNEL_OUT="${TARGET_KERNEL_OUT}" KERNEL_VARIANT="${TARGET_KERNEL_VARIANT:-gki}" ./kernel_platform/build/android/prepare_vendor.sh
+    DTBO_TARGET="${DEVICE}" eval "${EXTRA_KERNEL_FLAGS}" ANDROID_KERNEL_OUT="${TARGET_KERNEL_OUT}" KERNEL_VARIANT="${TARGET_KERNEL_VARIANT:-gki}" ./kernel_platform/build/android/prepare_vendor.sh
 fi
 
 # Build a specific module(s)
