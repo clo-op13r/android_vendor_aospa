@@ -241,9 +241,9 @@ if [ -d "$DIR_ROOT/kernel_platform/" ] && (
    [ "${TARGET_KERNEL_VERSION}" != "4.19" ] &&
    [ "${TARGET_KERNEL_VERSION}" != "5.4" ] ); then
 
-    EXTRA_KERNEL_FLAGS=""
+    EXTRA_KERNEL_FLAGS="EXTRA_KBUILD_ARGS=\"--config=stamp\""
     if [ "${BUILD_TYPE}" = "user" ]; then
-        EXTRA_KERNEL_FLAGS+=' LTO="full"'
+        EXTRA_KERNEL_FLAGS+=' LTO="thin"'
     fi
     if [ "${BUILD_TYPE}" != "user" ]; then
         EXTRA_KERNEL_FLAGS+=' LZ4_RAMDISK_COMPRESS_ARGS="--fast" LTO="thin"'
