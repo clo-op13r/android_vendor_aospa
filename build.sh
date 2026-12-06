@@ -211,6 +211,7 @@ TARGET_KERNEL_OUT="$DIR_ROOT/$(get_build_var KERNEL_PREBUILT_DIR)"
 TARGET_KERNEL_VERSION="$(get_build_var TARGET_KERNEL_VERSION)"
 # kernel_platform variant: gki on 6.1 targets, perf or consolidate on 6.6 ones
 TARGET_KERNEL_VARIANT="$(get_build_var TARGET_KERNEL_VARIANT)"
+TARGET_DTBO_TARGET="$(get_build_var TARGET_DTBO_TARGET)"
 checkExit
 echo -e ""
 
@@ -252,7 +253,7 @@ if [ -d "$DIR_ROOT/kernel_platform/" ] && (
         EXTRA_KERNEL_FLAGS+=' RECOMPILE_TECHPACK_DTBO=0'
         EXTRA_KERNEL_FLAGS+=' RECOMPILE_MERGE_DTBS=0'
     fi
-    DTBO_TARGET="${DEVICE}" eval "${EXTRA_KERNEL_FLAGS}" ANDROID_KERNEL_OUT="${TARGET_KERNEL_OUT}" KERNEL_VARIANT="${TARGET_KERNEL_VARIANT:-gki}" ./kernel_platform/build/android/prepare_vendor.sh
+    DTBO_TARGET="${TARGET_DTBO_TARGET:-${DEVICE}}" eval "${EXTRA_KERNEL_FLAGS}" ANDROID_KERNEL_OUT="${TARGET_KERNEL_OUT}" KERNEL_VARIANT="${TARGET_KERNEL_VARIANT:-gki}" ./kernel_platform/build/android/prepare_vendor.sh
 fi
 
 # Build a specific module(s)
