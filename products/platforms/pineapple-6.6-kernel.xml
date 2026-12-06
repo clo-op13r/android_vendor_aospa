@@ -170,4 +170,6 @@
   <project remote="clo-la" name="platform/vendor/opensource/eva-devicetree" path="vendor/qcom/proprietary/eva-devicetree" revision="0e2ff05ecbc65a5f386e145bf2e4dd8b8b4f4305" upstream="refs/heads/eva-kernel.lnx.3.1.r6-rel" />
   <project remote="github" name="8650-kernel/vendor_qcom_proprietary_mm-sys-devicetree" path="vendor/qcom/proprietary/mm-sys-devicetree" revision="oplus-8650" />
   <project remote="clo-la" name="platform/vendor/qcom-opensource/synx-devicetree" path="vendor/qcom/proprietary/synx-devicetree" revision="c4ac15f20c6ca552cc20ef0ee6229f60ed4caee1" upstream="refs/heads/synx-devicetree.lnx.2.0.r15-rel" />
+  <remove-project name="platform/vendor/qcom-opensource/recovery-ext" />
+  <project remote="github" name="clo-op13r/vendor_qcom_opensource_recovery-ext" path="vendor/qcom/opensource/recovery-ext" revision="celerity" />
 </manifest>
