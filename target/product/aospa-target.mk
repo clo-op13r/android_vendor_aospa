@@ -150,7 +150,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Display
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     debug.sf.frame_rate_multiple_threshold=60 \
-    ro.surface_flinger.enable_frame_rate_override=false
+    ro.surface_flinger.enable_frame_rate_override=true
 
 # EPPE
 TARGET_DISABLE_EPPE := true
