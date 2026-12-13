@@ -12,7 +12,7 @@ use flate2::Compression;
 use std::os::raw::{c_char, c_int};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::sync::{Arc, Mutex, OnceLock};
+use std::sync::{Arc, Condvar, Mutex, OnceLock};
 use std::thread;
 use std::time::{Duration, SystemTime};
 
@@ -184,7 +184,12 @@ impl Rotating {
                 let _ = s.file.sync_data();
                 s.dirty = false;
             } else {
+                let was_dirty = s.dirty;
                 s.dirty = true;
+                drop(s);
+                if !was_dirty {
+                    notify_sync();
+                }
             }
         }
     }
@@ -429,6 +434,21 @@ fn logcat_loop(mut out: Rotating) {
     }
 }
 
+static SYNC_WAKE: OnceLock<(Mutex<bool>, Condvar)> = OnceLock::new();
+
+fn sync_wake() -> &'static (Mutex<bool>, Condvar) {
+    SYNC_WAKE.get_or_init(|| (Mutex::new(false), Condvar::new()))
+}
+
+fn notify_sync() {
+    let (lock, cvar) = sync_wake();
+    let mut dirty = lock.lock().unwrap();
+    if !*dirty {
+        *dirty = true;
+        cvar.notify_one();
+    }
+}
+
 /// Gets the log files to disk every [SYNC_EVERY] while they have new lines. Only these files are
 /// synced (not the whole of /data, which on f2fs would mean a checkpoint each time).
 fn sync_loop(list: SyncList, dir: PathBuf) {
@@ -436,7 +456,13 @@ fn sync_loop(list: SyncList, dir: PathBuf) {
     if let Ok(d) = File::open(&dir) {
         let _ = d.sync_all();
     }
+    let (lock, cvar) = sync_wake();
     loop {
+        {
+            let guard = lock.lock().unwrap();
+            let mut dirty = cvar.wait_while(guard, |d| !*d).unwrap();
+            *dirty = false;
+        }
         thread::sleep(SYNC_EVERY);
         let files: Vec<_> = list.lock().unwrap().clone();
         for f in files {
