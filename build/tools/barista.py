@@ -269,7 +269,7 @@ def main():
 
     if not brewable_projects:
         brewable_projects = [
-            path for path in mentioned_projects if not Path(path).exists()
+            path for path in mentioned_projects if not (Path(path) / ".git").exists()
         ]
 
     # A removed ingredient's upstream project may not be in this checkout at all, and repo
@@ -286,10 +286,12 @@ def main():
         brew_command = [
             "repo",
             "sync",
+            "--current-branch",
             "--force-sync",
             "--quiet",
             "--no-clone-bundle",
             "--no-tags",
+            "-j8",
         ] + brewable_projects
         try:
             subprocess.run(brew_command, check=True)

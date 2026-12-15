@@ -76,7 +76,7 @@
     </project>
   <project remote="clo-la" name="kernel/common-modules/trusty" path="kernel_platform/common-modules/trusty" revision="d2c32e699ecc0043b54358d7d25dd3cf3d41d434" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" />
   <project remote="clo-la" name="kernel/common-modules/wonder" path="kernel_platform/common-modules/wonder" revision="c4bfcd76fc6ec7eeb89053fb40033c792fc85d6e" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" />
-  <project remote="clo-la" name="kernel/prebuilts/build-tools" path="kernel_platform/prebuilts/kernel-build-tools" revision="b46264b70e3cdf70d08c9ae2df6ea3002b242ebc" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" groups="ddk" />
+  <project remote="clo-la" name="kernel/prebuilts/build-tools" path="kernel_platform/prebuilts/kernel-build-tools" revision="b46264b70e3cdf70d08c9ae2df6ea3002b242ebc" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" groups="ddk" clone-depth="1" />
   <project remote="github" name="clo-op13r/android_kernel_oneplus_sm8650" path="kernel_platform/msm-kernel" revision="celerity">
         <linkfile dest="kernel_platform/build_with_bazel.py" src="build_with_bazel.py" />
         <linkfile dest="kernel_platform/build/qcom_build_extensions" src="qcom_build_extensions" />
@@ -102,14 +102,14 @@
   <project remote="clo-la" name="kernel_platform/external/virtio-media" path="kernel_platform/external/virtio-media" revision="e11fd6b3793964281c127ca26e0aa91edaab9f1f" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" />
   <project remote="clo-la" name="kernel_platform/external/zlib" path="kernel_platform/external/zlib" revision="b34cd2e4371556e913ad9801a924a891c74d1463" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" groups="ddk" />
   <project remote="clo-la" name="kernel_platform/external/zopfli" path="kernel_platform/external/zopfli" revision="36c79f00e5229800d2aaa13fc42c301ec8ef1153" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" groups="ddk" />
-  <project remote="clo-la" name="kernel_platform/prebuilts/build-tools" path="kernel_platform/prebuilts/build-tools" revision="925470601d505da0e71c63c1d1008240a7d9c662" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" groups="ddk" />
-  <project remote="clo-la" name="kernel_platform/prebuilts/clang-tools" path="kernel_platform/prebuilts/clang-tools" revision="1634c6a556d1f2c24897bf74156c6449486e8941" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" />
-  <project remote="clo-la" name="kernel_platform/prebuilts/jdk/jdk11" path="kernel_platform/prebuilts/jdk/jdk11" revision="c6c90521b7c317f13d41bbd9336a8d45ee202cec" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" />
-  <project remote="clo-la" name="kernel_platform/prebuilts/rust" path="kernel_platform/prebuilts/rust" revision="442511af884f074018466f85b4daadd4b0ac0050" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" />
+  <project remote="clo-la" name="kernel_platform/prebuilts/build-tools" path="kernel_platform/prebuilts/build-tools" revision="925470601d505da0e71c63c1d1008240a7d9c662" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" groups="ddk" clone-depth="1" />
+  <project remote="clo-la" name="kernel_platform/prebuilts/clang-tools" path="kernel_platform/prebuilts/clang-tools" revision="1634c6a556d1f2c24897bf74156c6449486e8941" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" clone-depth="1" />
+  <project remote="clo-la" name="kernel_platform/prebuilts/jdk/jdk11" path="kernel_platform/prebuilts/jdk/jdk11" revision="c6c90521b7c317f13d41bbd9336a8d45ee202cec" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" clone-depth="1" />
+  <project remote="clo-la" name="kernel_platform/prebuilts/rust" path="kernel_platform/prebuilts/rust" revision="442511af884f074018466f85b4daadd4b0ac0050" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" clone-depth="1" />
   <project remote="clo-la" name="kernel_platform/system/tools/mkbootimg" path="kernel_platform/tools/mkbootimg" revision="f5c284e8998dd8a085cf027bb518b6c2b84cf744" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" />
-  <project remote="clo-la" name="kernel_platform/toolchain/prebuilts/ndk/r26" path="kernel_platform/prebuilts/ndk-r26" revision="abad5cbde7eb9684e37d7569810743a8a34826af" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" groups="ddk" />
-  <project remote="clo-la" name="kernelplatform/prebuilts-master/clang/host/linux-x86" path="kernel_platform/prebuilts/clang/host/linux-x86" revision="3ea68b3bfa638b5a222e95b15dc31c9012a0eb8e" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" groups="ddk" />
-  <project remote="clo-la" name="kernelplatform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" path="kernel_platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" revision="739d8a41b6096d384338a62995a04739aff8693d" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" groups="ddk" />
+  <project remote="clo-la" name="kernel_platform/toolchain/prebuilts/ndk/r26" path="kernel_platform/prebuilts/ndk-r26" revision="abad5cbde7eb9684e37d7569810743a8a34826af" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" groups="ddk" clone-depth="1" />
+  <project remote="clo-la" name="kernelplatform/prebuilts-master/clang/host/linux-x86" path="kernel_platform/prebuilts/clang/host/linux-x86" revision="3ea68b3bfa638b5a222e95b15dc31c9012a0eb8e" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" groups="ddk" clone-depth="1" />
+  <project remote="clo-la" name="kernelplatform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" path="kernel_platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" revision="739d8a41b6096d384338a62995a04739aff8693d" upstream="refs/heads/ks-kernel.lnx.4.0.r16-rel" groups="ddk" clone-depth="1" />
   <project remote="github" name="clo-op13r/kernel_platform_qcom_opensource_devicetree" path="kernel_platform/qcom/opensource/devicetree" revision="celerity" />
   <project remote="clo-la" name="platform/vendor/opensource/dataipa" path="vendor/qcom/opensource/dataipa" revision="d9c7a2ab8a4616d6b7929d75e08f9bbd59d34d65" upstream="refs/heads/data-kernel.lnx.4.0.r13-rel">
         <linkfile dest="vendor/qcom/defs/board-defs/vendor/dataipa_dlkm_vendor_board.mk" src="dataipa_dlkm_vendor_board.mk" />
