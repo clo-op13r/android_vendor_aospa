@@ -67,6 +67,8 @@
   <project path="frameworks/native" name="clo-op13r/android_frameworks_native" remote="github" revision="celerity" />
   <remove-project name="PenguinOS/android_vendor_gms" />
   <project path="vendor/gms" name="clo-op13r/android_vendor_gms" remote="github" revision="celerity" />
+  <remove-project name="Project-PenguinOS/android_vendor_google_pixel" />
+  <project path="vendor/google/pixel" name="clo-op13r/android_vendor_google_pixel" remote="github" revision="celerity" />
   <remove-project name="platform/packages/modules/NetworkStack" />
   <project path="packages/modules/NetworkStack" name="clo-op13r/packages_modules_NetworkStack" remote="github" revision="celerity" />
 </manifest>
