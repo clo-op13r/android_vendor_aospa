@@ -291,6 +291,11 @@ def main():
     else:
         print("No changes were necessary to the barista recipe.")
 
+    if not brewable_projects:
+        brewable_projects = [
+            path for path in mentioned_projects if not (Path(path) / ".git").exists()
+        ]
+
     for project in projects:
         path = project.get("path", project.get("name", ""))
         if path not in brewable_projects and drifted(project):
@@ -311,10 +316,12 @@ def main():
         brew_command = [
             "repo",
             "sync",
+            "--current-branch",
             "--force-sync",
             "--quiet",
             "--no-clone-bundle",
             "--no-tags",
+            "-j8",
         ] + brewable_projects
         try:
             subprocess.run(brew_command, check=True)
