@@ -30,8 +30,7 @@
   <project path="vendor/oneplus/giulia" name="clo-op13r/android_vendor_oneplus_giulia" remote="github" revision="celerity" />
   <project path="vendor/oneplus/sm8650-common" name="clo-op13r/android_vendor_oneplus_sm8650-common" remote="github" revision="celerity" />
   <project path="hardware/oplus" name="clo-op13r/android_hardware_oplus" remote="github" revision="celerity" />
-  <project path="vendor/sony/dolby" name="clo-for-giulia/proprietary_vendor_sony_dolby" remote="github" revision="16" />
-  <project path="packages/apps/LunarisDolby" name="aosp-for-giulia/android_packages_apps_LunarisDolby" remote="github" revision="16" />
+  <project path="vendor/dolby" name="clo-op13r/vendor_dolby" remote="github" revision="cnb" />
   <remove-project name="AOSPA/android_vendor_qcom-opensource_vibrator" />
   <project path="vendor/qcom/opensource/vibrator" name="clo-op13r/vendor_qcom_opensource_vibrator" remote="github" revision="sixteen" />
   <project path="vendor/ConsumerIRApp" name="oplus-8650-clo/android_vendor_ConsumerIRApp" remote="github" revision="calcite" />
